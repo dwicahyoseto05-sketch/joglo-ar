@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joglo Jogja 3D</title>
+<meta name="claude:search" content="Model 3D interaktif rumah adat Joglo Yogyakarta berbentuk pendopo terbuka yang bisa diputar, di-zoom, dan dilihat lewat AR. Label menunjukkan bagian-bagian joglo seperti brunjung, penanggap, soko guru, dan tumpang sari. Tampilan bernuansa kayu jati gelap dengan aksen emas, mirip penampil model 3D atau museum virtual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang, hangat, seperti papan keterangan di museum keraton
+   IDEA: pendopo joglo yang dipajang di atas alas, dengan label kayu berukir
+   PICTURE: model 3D joglo yang besar dan bisa diputar, mengisi layar pertama
+   COLOUR+TYPE: kayu jati soga (dominan), pasir (pendukung), emas prada (aksen); Marcellus + Plus Jakarta Sans
+   LAYOUT: judul kecil, viewer besar, tombol AR, lalu daftar bagian joglo */
+:root{color-scheme:light dark;--bg:light-dark(#f3ebdd,#1d130c);--ink:light-dark(#2a1a10,#efe4d2);--mut:light-dark(#6e5844,#b8a58c);--card:light-dark(#fffaf1,#2a1c12);--line:light-dark(#e0d2bb,#3d2b1d);--gold:light-dark(#9a6b12,#d9a93f);--stage:light-dark(radial-gradient(120% 90% at 50% 20%,#fff6e6,#e3d3b8),radial-gradient(120% 90% at 50% 20%,#3a2717,#140c07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-bottom:12px}
+h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:4px 0 0;color:var(--mut);max-width:60ch}
+.stage{position:relative;height:min(68vh,620px);min-height:380px;border-radius:18px;overflow:hidden;background:var(--stage);border:1px solid var(--line)}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.hs{background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;font:600 13px/1.2 "Plus Jakarta Sans",sans-serif;white-space:nowrap;box-shadow:0 2px 8px #0003;cursor:pointer;transition:opacity .2s}
+.hs[data-visible=false]{opacity:0;pointer-events:none}
+.hide-hs .hs{display:none}
+.bar{position:absolute;inset:auto 12px 12px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:end;pointer-events:none}
+.bar>*{pointer-events:auto}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ar{background:var(--gold);color:#1d130c;border-color:transparent}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;pointer-events:none}
+.tip{margin:10px 2px 0;color:var(--mut);font-size:14px}
+</style>
+<header class="band top">
+  <div>
+    <h1>Joglo Jogja</h1>
+    <p>Pendopo joglo dengan atap tiga tingkat. Geser untuk memutar, cubit untuk zoom, ketuk label untuk penjelasannya.</p>
+  </div>
+</header>
+<section class="band" style="padding-top:0">
+  <div class="stage" id="stage">
+    <div class="load" id="load">Memuat model 3D…</div>
+    <model-viewer id="mv" src="joglo.glb" ios-src="joglo.usdz" alt="Model 3D pendopo joglo Yogyakarta"
+      camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
+      camera-orbit="-35deg 72deg 38m" min-camera-orbit="auto 0deg 3m" max-camera-orbit="auto 100deg 45m"
+      field-of-view="32deg" shadow-intensity="1" shadow-softness="0.8" exposure="0.95" environment-image="neutral"
+      ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
+      <button class="hs" slot="hotspot-molo" data-position="0 10.35 0" data-normal="0 1 0" data-k="molo">Molo &amp; mustaka</button>
+      <button class="hs" slot="hotspot-brunjung" data-position="0 8.5 1.25" data-normal="0 0.6 0.8" data-k="brunjung">Brunjung</button>
+      <button class="hs" slot="hotspot-penanggap" data-position="0 5.3 3.6" data-normal="0 0.8 0.6" data-k="penanggap">Penanggap</button>
+      <button class="hs" slot="hotspot-penitih" data-position="0 3.65 5.9" data-normal="0 0.9 0.4" data-k="penitih">Penitih</button>
+      <button class="hs" slot="hotspot-pengarak" data-position="4 2.6 4" data-normal="0.7 0 0.7" data-k="pengarak">Soko pengarak</button>
+      <button class="hs" slot="hotspot-emper" data-position="-6.2 2 6.2" data-normal="-0.7 0 0.7" data-k="emper">Soko emper</button>
+      <button class="hs" slot="hotspot-umpak" data-position="6.2 0.8 6.2" data-normal="0.7 0.3 0.7" data-k="umpak">Umpak</button>
+      <button class="hs" slot="hotspot-bebatur" data-position="-3 0.3 7.25" data-normal="0 0 1" data-k="bebatur">Bebatur</button>
+      <button slot="ar-button" class="btn ar" style="position:absolute;right:12px;top:12px">Lihat di ruanganmu (AR)</button>
+    </model-viewer>
+    <div class="bar">
+      <button class="btn" id="tgl" type="button">Sembunyikan label</button>
+      <button class="btn" id="rst" type="button">Atur ulang</button>
+    </div>
+  </div>
+  <p class="tip" id="tip">Tombol AR muncul di HP yang mendukung AR (Android dengan Google Play Services for AR, atau iPhone).</p>
+</section>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:16px 0 0;list-style:none}
+.parts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
+.parts li.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.parts b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:20px;margin-bottom:2px}
+.parts span{color:var(--mut);font-size:15px}
+h2{font-size:32px}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+</style>
+<section class="band" style="padding-top:8px">
+  <h2>Bagian-bagian joglo</h2>
+  <ul class="parts" id="parts"></ul>
+  <p class="foot">Model ini rekonstruksi sederhana berskala asli (sekitar 14 × 14 m, tinggi 11 m), bukan replika bangunan tertentu. Di mode AR kamu bisa mengecilkannya dengan mencubit layar.</p>
+</section>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const P=[
+ ["molo","Molo & mustaka","Balok bubungan paling atas. Ujungnya sering diberi hiasan mustaka sebagai puncak bangunan."],
+ ["brunjung","Brunjung","Atap teratas yang paling curam dan menjulang. Inilah ciri khas siluet joglo."],
+ ["penanggap","Penanggap","Atap tingkat tengah yang lebih landai, ditopang oleh soko pengarak."],
+ ["penitih","Penitih (emper)","Atap terluar yang paling landai, menaungi serambi di sekeliling pendopo."],
+ ["guru","Soko guru","Empat tiang utama di tengah. Bagian paling penting yang menopang brunjung."],
+ ["tumpang","Tumpang sari","Susunan balok bertingkat di atas soko guru yang makin melebar ke atas, sering diukir dan dicat merah-emas. Putar kamera ke bawah untuk melihatnya."],
+ ["pengarak","Soko pengarak","Dua belas tiang yang mengelilingi soko guru dan menopang atap penanggap."],
+ ["emper","Soko emper","Tiang paling luar yang lebih pendek, penopang atap penitih."],
+ ["umpak","Umpak","Batu alas di bawah setiap tiang. Tiang hanya diletakkan di atasnya, tidak ditanam, sehingga bangunan lentur saat gempa."],
+ ["bebatur","Bebatur","Lantai yang ditinggikan dari batu, membuat pendopo lebih tinggi dari halaman."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ul=document.getElementById('parts');
+ul.innerHTML=P.map(p=>`<li data-k="${p[0]}" tabindex="0"><b>${esc(p[1])}</b><span>${esc(p[2])}</span></li>`).join('');
+const mv=document.getElementById('mv'),stage=document.getElementById('stage');
+const views={molo:"-35deg 60deg 16m",brunjung:"-20deg 65deg 20m",penanggap:"-15deg 70deg 24m",penitih:"-15deg 75deg 26m",guru:"-30deg 95deg 12m",tumpang:"-30deg 125deg 4m",pengarak:"45deg 85deg 18m",emper:"-45deg 85deg 20m",umpak:"45deg 88deg 14m",bebatur:"-20deg 85deg 22m"};
+const targets={guru:"1.6 3 1.6",tumpang:"0 6.3 0",umpak:"6.2 0.8 6.2",emper:"-6.2 1.8 6.2",pengarak:"4 2.5 4",molo:"0 9.5 0",bebatur:"0 0.5 5"};
+function pick(k){
+  for(const li of ul.children) li.classList.toggle('on',li.dataset.k===k);
+  mv.autoRotate=false;
+  mv.cameraTarget=targets[k]||"auto auto auto";
+  mv.cameraOrbit=views[k]||"auto auto auto";
+}
+ul.addEventListener('click',e=>{const li=e.target.closest('li');if(li){pick(li.dataset.k);stage.scrollIntoView({behavior:'smooth',block:'center'})}});
+ul.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li){e.preventDefault();pick(li.dataset.k)}}});
+mv.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){pick(h.dataset.k);const li=ul.querySelector(`[data-k="${h.dataset.k}"]`);li&&li.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+document.getElementById('rst').onclick=()=>{for(const li of ul.children)li.classList.remove('on');mv.cameraTarget="auto auto auto";mv.cameraOrbit="-35deg 72deg 38m";mv.autoRotate=true};
+const tg=document.getElementById('tgl');
+tg.onclick=()=>{const h=stage.classList.toggle('hide-hs');tg.textContent=h?'Tampilkan label':'Sembunyikan label'};
+mv.addEventListener('progress',e=>{const p=Math.round(e.detail.totalProgress*100);document.getElementById('load').textContent=p<100?`Memuat model 3D… ${p}%`:''});
+mv.addEventListener('load',()=>{document.getElementById('load').textContent='';if(mv.canActivateAR)document.getElementById('tip').textContent='Ketuk "Lihat di ruanganmu (AR)", arahkan kamera ke lantai, lalu letakkan joglonya.'});
+mv.addEventListener('error',()=>{document.getElementById('load').textContent='Model gagal dimuat. Coba muat ulang halaman.'});
+}
+</script>
+</body>
